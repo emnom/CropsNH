@@ -14,6 +14,7 @@ import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 import static gregtech.api.recipe.RecipeMaps.hammerRecipes;
 import static gregtech.api.recipe.RecipeMaps.maceratorRecipes;
+import static gregtech.api.recipe.RecipeMaps.mixerRecipes;
 import static gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes;
 import static gregtech.api.recipe.RecipeMaps.quantumForceTransformerRecipes;
 import static gregtech.api.util.GTRecipeBuilder.INGOTS;
@@ -172,6 +173,7 @@ public abstract class CropRecipes extends BaseGTRecipeLoader {
         addCoffeeRecipes();
         addThiosulfineRecipes();
         addIndigoBlossomRecipes();
+        addBauxiaRecipes();
     }
 
     private static void addIndigoBlossomRecipes() {
@@ -1142,6 +1144,19 @@ public abstract class CropRecipes extends BaseGTRecipeLoader {
             .fluidInputs(new FluidStack(FluidRegistry.WATER, 1000))
             .itemOutputs(CropsNHItemList.BrickedAgriculturalCasing.get(1))
             .addTo(assemblerRecipes);
+    }
+
+    private static void addBauxiaRecipes() {
+        // direct bauxite slurry synthesis
+        evRecipe(10, 0)
+            .itemInputs(
+                CropsNHItemList.bauxiaLeaf.get(32),
+                GTOreDictUnificator.get(OrePrefixes.dust, Materials.SodiumHydroxide, 9),
+                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Quicklime, 4))
+            .fluidInputs(Materials.HydrofluoricAcid.getFluid(3_000))
+            .circuit(8)
+            .fluidOutputs(Materials.BauxiteSlurry.getFluid(8_000))
+            .addTo(mixerRecipes);
     }
 
     // region ore conversion helpers
